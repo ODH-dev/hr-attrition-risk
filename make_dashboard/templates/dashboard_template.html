@@ -251,7 +251,8 @@ function renderSummary(rows) {
   $("s1-sub").textContent = anyF ? "필터 적용 중" : "전사 기준";
   $("cards").innerHTML = smallMsg ? '<div style="grid-column:1/-1">' + reasonBox(smallMsg) + "</div>" :
     card("분석 기준일", '<span style="font-size:20px">' + esc(D.asOf) + "</span>", "", "규칙 " + esc(D.ruleVersion)) +
-    card("총인원 (평가 대상)", c.eligible, "", anyF ? "필터 결과 " + c.eligible + "명 / 전체 " + tot + "명" : "등급 산정 인원") +
+    (anyF ? card("총인원 (평가 대상)", c.eligible, "", "필터 결과 " + c.eligible + "명 / 전체 " + tot + "명")
+          : card("총인원 (기준일 전체)", S.eligible + S.contract + S.leave + S.hold, "", "평가 대상 " + S.eligible + " + 별도·휴직·보류 " + (S.contract + S.leave + S.hold))) +
     card("상 · 먼저 살펴볼 대상", c["상"], "g-상", anyF ? pc("상") : (tot ? Math.round(100 * c["상"] / tot) + "%" : "")) +
     card("중 · 관심 대상", c["중"], "g-중", anyF ? pc("중") : (tot ? Math.round(100 * c["중"] / tot) + "%" : "")) +
     card("하", c["하"], "g-하", anyF ? pc("하") : (tot ? Math.round(100 * c["하"] / tot) + "%" : "")) +

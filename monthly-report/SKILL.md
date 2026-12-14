@@ -26,6 +26,8 @@ description: "매월 인사 데이터 엑셀로 위험 분석, 대시보드, 검
 4. 산출 파일 경로와 `CONTRACT.md` 의 JSON 형식 원문
 5. 보고 형식: 만든 파일 경로와 문제를 3줄 이내로
 
+JSON 파일 안의 경로(result_file, summary_file, files)는 작업 폴더 기준 상대 경로(예: `week3/runs/<run 이름>/dashboard_share.html`)로 쓰게 한다. `/Users/...` 같은 전체 경로는 쓰지 않는다.
+
 | 대상 | 넘길 규칙 | 산출 |
 |---|---|---|
 | hr-analyst | T1, T2, T3, T6, T7 | 결과 엑셀, 요약 파일, `01_analyst.json` |
